@@ -68,6 +68,31 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Hide default scrollbar across all browsers */
+html,
+body,
+* {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Hide default cursor globally so only custom cursor is shown */
+html,
+body,
+*,
+*::before,
+*::after {
+  cursor: none !important;
+}
+
 .font-cabinetGrotesk {
   font-family: 'Cabinet Grotesk', sans-serif;
 }

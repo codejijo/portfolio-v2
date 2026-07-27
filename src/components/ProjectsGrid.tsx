@@ -12,6 +12,7 @@ interface Project {
   category: "Design" | "Dev" | "Both";
   description: string;
   image: string;
+  altText: string;
   link: string;
   cursorColor: string;
 }
@@ -25,6 +26,7 @@ const projectsData: Project[] = [
     category: "Both",
     description: "An exclusive community platform designed for high-performance sales leaders and tech executives.",
     image: "/images/12.png",
+    altText: "Pclub.io web community platform interface design by Arete",
     link: "https://pclub.io",
     cursorColor: "#FF3530",
   },
@@ -36,6 +38,7 @@ const projectsData: Project[] = [
     category: "Both",
     description: "Data-driven influencer marketing web suite empowering global fashion and lifestyle brands.",
     image: "/images/11.png",
+    altText: "Liftinfluence marketing analytics application interface by Arete",
     link: "https://liftinfluence.com",
     cursorColor: "#FF5966",
   },
@@ -47,6 +50,7 @@ const projectsData: Project[] = [
     category: "Design",
     description: "High-conversion web3 financial platform landing page built with story-driven scroll animations.",
     image: "/images/9.png",
+    altText: "Midas Web3 financial landing page visual design by Arete",
     link: "#",
     cursorColor: "#FFC815",
   },
@@ -58,6 +62,7 @@ const projectsData: Project[] = [
     category: "Dev",
     description: "Interactive portfolio and design system showcase featuring WebGL background graphics.",
     image: "/images/1.png",
+    altText: "Carl Sagun interactive developer portfolio website by Arete",
     link: "#",
     cursorColor: "#CEC5FF",
   },
@@ -69,6 +74,7 @@ const projectsData: Project[] = [
     category: "Both",
     description: "Experimental 3D color extraction tool for digital artists and creative developers.",
     image: "/images/3.png",
+    altText: "3D Palette color tool web application interface by Arete",
     link: "#",
     cursorColor: "#6DA8FF",
   },
@@ -85,7 +91,11 @@ export default function ProjectsGrid() {
   });
 
   return (
-    <section id="portfolio" className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-24 bg-black text-white">
+    <section
+      id="portfolio"
+      aria-label="Featured Projects Portfolio"
+      className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-24 bg-black text-white"
+    >
       {/* Header & Filter Tabs */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 border-b border-white/10 pb-8">
         <div>
@@ -97,10 +107,12 @@ export default function ProjectsGrid() {
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 mt-6 md:mt-0">
+        <div className="flex items-center gap-2 mt-6 md:mt-0" role="tablist" aria-label="Project filter options">
           {(["All", "Design", "Dev"] as const).map((tab) => (
             <button
               key={tab}
+              role="tab"
+              aria-selected={filter === tab}
               onClick={() => setFilter(tab)}
               className={`px-5 py-2 rounded-full font-generalSans text-sm font-medium transition-all cursor-pointer ${
                 filter === tab
@@ -117,7 +129,7 @@ export default function ProjectsGrid() {
       {/* Projects 2-Column Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
         {filteredProjects.map((project) => (
-          <div
+          <article
             key={project.id}
             data-project-cursor
             data-cursor-color={project.cursorColor}
@@ -128,7 +140,7 @@ export default function ProjectsGrid() {
             <div className="relative w-full h-[320px] md:h-[420px] overflow-hidden">
               <Image
                 src={project.image}
-                alt={project.title}
+                alt={project.altText}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -163,13 +175,14 @@ export default function ProjectsGrid() {
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Preview project ${project.title}`}
                 className="inline-flex items-center gap-2 font-generalSans text-sm font-medium text-white hover:text-[#FFA600] transition-colors"
               >
                 <span>Preview Project</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

@@ -27,7 +27,10 @@ const testimonials: Testimonial[] = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-24 md:py-36 bg-black text-white border-t border-white/10">
+    <section
+      aria-label="Client Testimonials and Reviews"
+      className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-24 md:py-36 bg-black text-white border-t border-white/10"
+    >
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
         <div>
@@ -44,12 +47,12 @@ export default function TestimonialsSection() {
       </div>
 
       {/* Testimonial Card */}
-      <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#090909] border border-white/10 rounded-2xl p-8 md:p-14 items-center">
+      <article className="w-full grid grid-cols-1 md:grid-cols-12 gap-8 bg-[#090909] border border-white/10 rounded-2xl p-8 md:p-14 items-center">
         <div className="md:col-span-3 flex justify-center md:justify-start">
           <div className="relative w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden border-2 border-[#FFA600]">
             <Image
               src={testimonials[0].avatar}
-              alt={testimonials[0].author}
+              alt={`Client avatar of ${testimonials[0].author}, ${testimonials[0].role} at ${testimonials[0].company}`}
               fill
               className="object-cover"
               sizes="144px"
@@ -65,15 +68,15 @@ export default function TestimonialsSection() {
             “{testimonials[0].quote}”
           </blockquote>
           <div>
-            <h4 className="font-cabinetGrotesk text-xl font-bold text-white">
+            <h3 className="font-cabinetGrotesk text-xl font-bold text-white">
               {testimonials[0].author}
-            </h4>
+            </h3>
             <p className="font-generalSans text-sm text-white/60">
               {testimonials[0].role} <span className="text-white/90">{testimonials[0].company}</span>
             </p>
           </div>
         </div>
-      </div>
+      </article>
     </section>
   );
 }

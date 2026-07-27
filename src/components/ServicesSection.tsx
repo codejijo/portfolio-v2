@@ -10,6 +10,7 @@ interface ServiceCard {
   title: string;
   description: string;
   image: string;
+  altText: string;
   items: { num: string; title: string; content: string }[];
 }
 
@@ -21,6 +22,7 @@ const servicesData: ServiceCard[] = [
     description:
       "Frustrated with websites that don't reflect your brand or drive growth? I craft premium web experiences that captivate and help you focus on growing your business.",
     image: "/images/1.png",
+    altText: "App Design UI/UX showcase mockup preview by Arete",
     items: [
       {
         num: "01",
@@ -46,6 +48,7 @@ const servicesData: ServiceCard[] = [
     description:
       "Transforming complex ideas into sleek, interactive web interfaces that engage visitors and turn clicks into loyal customers.",
     image: "/images/5.png",
+    altText: "Responsive Web Design project mockup preview by Arete",
     items: [
       {
         num: "01",
@@ -76,6 +79,7 @@ const servicesData: ServiceCard[] = [
     description:
       "Building hyper-fast, scalable web applications powered by modern technologies like Next.js, React, GSAP, and Tailwind.",
     image: "/images/3.png",
+    altText: "High-performance Web Development showcase by Arete",
     items: [
       {
         num: "01",
@@ -106,6 +110,7 @@ const servicesData: ServiceCard[] = [
     description:
       "Maximizing search visibility and organic reach with technical optimizations, semantic structure, and speed performance.",
     image: "/images/4.png",
+    altText: "Technical SEO and performance auditing showcase by Arete",
     items: [
       {
         num: "01",
@@ -137,7 +142,11 @@ export default function ServicesSection() {
   };
 
   return (
-    <section id="services" className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-24 bg-black text-white relative">
+    <section
+      id="services"
+      aria-label="Services Offered"
+      className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full py-24 bg-black text-white relative"
+    >
       {/* Header */}
       <div className="w-full flex flex-col items-start mb-20">
         <h2 className="font-cabinetGrotesk font-medium uppercase tracking-tighter text-white text-6xl md:text-9xl leading-[0.85]">
@@ -145,9 +154,9 @@ export default function ServicesSection() {
         </h2>
         <div className="flex flex-col w-full items-end mt-8 mb-8">
           <div className="flex items-start w-fit gap-12 md:gap-20">
-            <p className="font-generalSans uppercase text-lg md:text-xl text-white/70 whitespace-nowrap">
+            <span className="font-generalSans uppercase text-lg md:text-xl text-white/70 whitespace-nowrap">
               (Services)
-            </p>
+            </span>
             <p className="font-generalSans max-w-xl text-lg md:text-xl text-white/90">
               Frustrated with websites that don't reflect your brand or drive growth? I craft premium web experiences that captivate and help you focus on growing your business.
             </p>
@@ -158,7 +167,7 @@ export default function ServicesSection() {
       {/* Sticky Stacking Cards Container */}
       <div className="relative w-full space-y-12">
         {servicesData.map((card, cardIdx) => (
-          <div
+          <article
             key={card.id}
             style={{ top: `${80 + cardIdx * 20}px` }}
             className="sticky flex w-full flex-col justify-between p-6 md:p-12 bg-[#080808] border-t border-white/20 rounded-2xl min-h-[680px] shadow-2xl transition-transform"
@@ -174,7 +183,7 @@ export default function ServicesSection() {
                 </div>
                 <Image
                   src={card.image}
-                  alt={card.title}
+                  alt={card.altText}
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                   sizes="(max-width: 768px) 100vw, 40vw"
@@ -185,9 +194,9 @@ export default function ServicesSection() {
               <div className="md:col-span-7 flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start">
-                    <h4 className="text-4xl md:text-6xl font-medium text-white/80 font-cabinetGrotesk uppercase">
+                    <span className="text-4xl md:text-6xl font-medium text-white/80 font-cabinetGrotesk uppercase">
                       ({card.number})
-                    </h4>
+                    </span>
                     {/* Spinning Star Icon */}
                     <div className="scale-125">
                       <svg
@@ -197,6 +206,7 @@ export default function ServicesSection() {
                         viewBox="0 0 18 17"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
                       >
                         <path
                           d="M15.138 15.0048L12.615 16.834L8.19974 11.0942L8.76742 8.82347L11.0381 9.07577L15.138 15.0048ZM9.27202 11.0942L4.91985 16.7709L2.33377 14.9417L6.43364 9.01269L8.76742 8.82347L9.27202 11.0942ZM8.76742 8.82347L6.81209 10.0219L0 7.62504L0.946124 4.59745L7.82129 6.67892L8.76742 8.82347ZM10.5335 7.30967L8.76742 8.82347L7.06439 7.30967L7.25362 0.119141H10.3443L10.5335 7.30967ZM17.5348 7.68812L10.7858 10.085L8.76742 8.82347L9.71354 6.74199L16.5887 4.66052L17.5348 7.68812Z"
@@ -229,6 +239,7 @@ export default function ServicesSection() {
                           <button
                             onClick={() => toggleAccordion(card.id, item.num)}
                             className="w-full flex items-center justify-between py-4 text-left font-cabinetGrotesk uppercase text-2xl md:text-4xl text-white font-medium hover:text-[#FFA600] transition-colors cursor-pointer"
+                            aria-expanded={isOpen}
                           >
                             <div className="flex items-center gap-4">
                               <span className="text-xl md:text-2xl text-white/50">{item.num}.</span>
@@ -252,7 +263,7 @@ export default function ServicesSection() {
                 </div>
               </div>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

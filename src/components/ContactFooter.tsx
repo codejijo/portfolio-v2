@@ -8,7 +8,7 @@ export default function ContactFooter() {
   };
 
   return (
-    <footer id="get-started" className="bg-black text-white pt-24 pb-12 border-t border-white/10 relative">
+    <footer id="get-started" aria-label="Contact and Footer" className="bg-black text-white pt-24 pb-12 border-t border-white/10 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 w-full flex flex-col items-center justify-center text-center">
         {/* Subtitle */}
         <p className="font-generalSans text-white/70 text-lg md:text-xl font-medium mb-6">
@@ -24,6 +24,7 @@ export default function ContactFooter() {
         <div className="flex flex-wrap items-center justify-center gap-4 mb-16">
           <a
             href="mailto:hello@arete.dev"
+            aria-label="Send email to Arete at hello@arete.dev"
             className="px-8 py-4 rounded-full bg-white text-black font-generalSans font-semibold text-lg md:text-xl hover:bg-[#FFA600] hover:text-white transition-all cursor-pointer shadow-xl flex items-center gap-2"
           >
             <span>hello@arete.dev</span>
@@ -36,7 +37,7 @@ export default function ContactFooter() {
         </div>
 
         {/* Social Links Row */}
-        <div className="w-full py-8 border-t border-b border-white/10 flex flex-wrap justify-between items-center gap-6">
+        <nav aria-label="Social media channels" className="w-full py-8 border-t border-b border-white/10 flex flex-wrap justify-between items-center gap-6">
           <div className="flex flex-wrap gap-6 text-sm font-generalSans text-white/70">
             {[
               { name: "Twitter / X", href: "https://twitter.com" },
@@ -50,6 +51,7 @@ export default function ContactFooter() {
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={`Visit Arete on ${social.name}`}
                 className="hover:text-[#FFA600] transition-colors flex items-center gap-1"
               >
                 {social.name}
@@ -60,6 +62,7 @@ export default function ContactFooter() {
 
           <button
             onClick={scrollToTop}
+            aria-label="Scroll back to top of page"
             className="flex items-center gap-2 text-xs font-generalSans uppercase tracking-widest text-white/70 hover:text-white transition-colors cursor-pointer group"
           >
             <span>Back to top</span>
@@ -67,7 +70,7 @@ export default function ContactFooter() {
               <ArrowUp className="w-4 h-4" />
             </div>
           </button>
-        </div>
+        </nav>
 
         {/* Bottom Copyright */}
         <div className="w-full pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-generalSans text-white/40 gap-4">

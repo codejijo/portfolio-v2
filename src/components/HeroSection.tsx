@@ -28,10 +28,10 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-cabinetGrotesk font-medium text-[3rem] sm:text-[4.8rem] md:text-[7rem] lg:text-[8.5rem] xl:text-[9.5rem] text-center leading-[0.9] uppercase tracking-tight text-white group cursor-pointer flex flex-col items-center my-6"
+            className="font-cabinetGrotesk font-medium text-[3rem] sm:text-[4.8rem] md:text-[7rem] lg:text-[8.5rem] xl:text-[9.5rem] text-left leading-[0.9] uppercase tracking-tight text-white group cursor-pointer flex flex-col items-start my-6"
           >
-            <span className="block">Creative</span>
-            <span className="block">
+            <span className="block text-8xl">Creative</span>
+            <span className="block font-black">
               Developer{" "}
               <span className="group-hover:text-[#FFA600] transition-colors duration-300">
                 *
@@ -41,8 +41,8 @@ export default function HeroSection() {
         </div>
 
         {/* Bottom Hero Controls & Metadata Grid */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-8">
-          {/* Left Intro Text */}
+        {/* <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-8">
+
           <div className="flex flex-col gap-2">
             <p className="font-generalSans font-medium text-white text-base md:text-lg max-w-[20rem] opacity-90 leading-snug">
               I help brands create unique & results-driven experiences within the modern web and mobile.
@@ -52,7 +52,6 @@ export default function HeroSection() {
             </p>
           </div>
 
-          {/* Center Scroll Indicator */}
           <div className="hidden md:flex flex-col items-center justify-center">
             <a
               href="#clients"
@@ -71,7 +70,6 @@ export default function HeroSection() {
             </a>
           </div>
 
-          {/* Right Status */}
           <div className="flex flex-col items-start md:items-end">
             <p className="font-generalSans uppercase font-medium text-white/70 text-xs md:text-sm tracking-wider">
               Available for work
@@ -80,10 +78,10 @@ export default function HeroSection() {
               JUN '26
             </p>
           </div>
-        </div>
+        </div> */}
 
         {/* Mobile Scroll Indicator */}
-        <a
+        {/* <a
           href="#clients"
           className="md:hidden mt-8 flex items-center gap-4 text-white hover:text-[#FFA600] transition-colors"
         >
@@ -91,7 +89,7 @@ export default function HeroSection() {
             <div className="w-1 h-2 bg-white rounded-full animate-bounce" />
           </div>
           <p className="uppercase font-generalSans text-sm tracking-widest">Scroll</p>
-        </a>
+        </a> */}
       </div>
     </section>
   );
