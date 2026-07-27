@@ -14,11 +14,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Arete — Freelance Creative Developer",
-    template: "%s | Arete — Freelance Creative Developer",
+    default: "Jijo - Freelance Creative Developer",
+    template: "%s | Jijo - Freelance Creative Developer",
   },
   description:
-    "Empowering creative brands and studios with story-driven, results-focused websites that deliver an edge. Based in Accra, Ghana, collaborating with clients worldwide.",
+    "Empowering creative brands and studios with story-driven, results-focused websites that deliver an edge. Based in Trivandrum, Kerala, India. collaborating with clients worldwide.",
   keywords: [
     "Creative Developer",
     "Freelance Web Developer",
@@ -30,9 +30,9 @@ export const metadata: Metadata = {
     "Frontend Engineer",
     "Web Design Studio",
   ],
-  authors: [{ name: "Arete", url: siteUrl }],
-  creator: "Arete",
-  publisher: "Arete",
+  authors: [{ name: "Jijo", url: siteUrl }],
+  creator: "Jijo",
+  publisher: "Jijo",
   formatDetection: {
     email: false,
     address: false,
@@ -46,11 +46,11 @@ export const metadata: Metadata = {
     apple: "/favicon.ico",
   },
   openGraph: {
-    title: "Arete — Freelance Creative Developer",
+    title: "Jijo — Freelance Creative Developer",
     description:
       "Empowering creative brands and studios with story-driven, results-focused websites that deliver an edge. Based in Accra, Ghana, collaborating with clients worldwide.",
     url: siteUrl,
-    siteName: "Arete Portfolio",
+    siteName: "Jijo's Portfolio",
     locale: "en_US",
     type: "website",
     images: [
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
         url: "/images/portrait.png",
         width: 1200,
         height: 630,
-        alt: "Arete — Freelance Creative Developer",
+        alt: "Jijo — Freelance Creative Developer",
       },
     ],
   },

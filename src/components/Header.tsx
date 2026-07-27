@@ -25,7 +25,7 @@ export default function Header() {
             href="#"
             className="font-cabinetGrotesk text-xl md:text-2xl font-bold uppercase tracking-tighter text-white hover:opacity-80 transition-opacity"
           >
-            Arete<span className="text-[#FFA600]">.</span>
+            Jijo<span className="text-[#FFA600]">.</span>
           </a>
 
           {/* Center Section Links (Desktop View with Clean Color Transition) */}
@@ -43,15 +43,24 @@ export default function Header() {
 
           {/* Right Action Controls */}
           <div className="flex items-center gap-3 md:gap-4">
-            {/* Download CV Button (Hidden on Mobile, Visible on Tablet/Desktop) */}
+            {/* Download CV Button with Animated Circling Glowing Border */}
             <a
               href="/cv.pdf"
               download
-              className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-black/60 backdrop-blur-md text-white font-generalSans text-xs font-semibold uppercase tracking-widest hover:border-[#FFA600] hover:text-[#FFA600] transition-all cursor-pointer"
+              className="hidden sm:inline-flex group relative items-center justify-center overflow-hidden rounded-full p-[1px] transition-transform duration-300 hover:scale-[1.03] cursor-pointer"
               aria-label="Download CV"
             >
-              <span>Download CV</span>
-              <Download className="w-3.5 h-3.5" />
+              {/* Circling / Spinning glowing border beam */}
+              <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_65%,#FFA600_85%,#ffffff_98%,transparent_100%)]" />
+
+              {/* Glowing aura effect */}
+              <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_65%,#FFA600_85%,#ffffff_98%,transparent_100%)] blur-[3px] opacity-75" />
+
+              {/* Inner Button Content */}
+              <span className="relative z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0a0a0a]/90 backdrop-blur-xl text-white font-generalSans text-xs font-semibold uppercase tracking-widest group-hover:text-[#FFA600] transition-colors duration-300">
+                <span>Download CV</span>
+                <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+              </span>
             </a>
 
             {/* Menu Trigger Pill */}

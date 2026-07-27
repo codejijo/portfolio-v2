@@ -14,6 +14,7 @@ export default function HeroSection() {
         preload="auto"
         className="absolute inset-0 w-full h-full object-cover scale-105 opacity-70 z-0 pointer-events-none"
       >
+        <source src="/video/hero-bg.webm" type="video/webm" />
         <source src="/video/hero-bg.mp4" type="video/mp4" />
       </video>
 
@@ -30,7 +31,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="font-cabinetGrotesk font-medium text-[3rem] sm:text-[4.8rem] md:text-[7rem] lg:text-[8.5rem] xl:text-[9.5rem] text-left leading-[0.9] uppercase tracking-tight text-white group cursor-pointer flex flex-col items-start my-6"
           >
-            <span className="block text-8xl">Creative</span>
+            <span className="block lg:text-8xl text-transparent [-webkit-text-stroke:1px_white]">Creative</span>
             <span className="block font-black">
               Developer{" "}
               <span className="group-hover:text-[#FFA600] transition-colors duration-300">
@@ -41,18 +42,18 @@ export default function HeroSection() {
         </div>
 
         {/* Bottom Hero Controls & Metadata Grid */}
-        {/* <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 items-end pt-8">
+        <div className="w-full flex justify-between gap-6 items-end pt-8">
 
           <div className="flex flex-col gap-2">
             <p className="font-generalSans font-medium text-white text-base md:text-lg max-w-[20rem] opacity-90 leading-snug">
               I help brands create unique & results-driven experiences within the modern web and mobile.
             </p>
-            <p className="font-generalSans font-medium text-white/70 text-sm md:text-base">
+            {/* <p className="font-generalSans font-medium text-white/70 text-sm md:text-base">
               Currently living in Accra, Ghana.
-            </p>
+            </p> */}
           </div>
 
-          <div className="hidden md:flex flex-col items-center justify-center">
+          <div className="flex flex-col items-center justify-center">
             <a
               href="#clients"
               className="group flex flex-col items-center gap-3 transition-transform hover:scale-105"
@@ -70,15 +71,15 @@ export default function HeroSection() {
             </a>
           </div>
 
-          <div className="flex flex-col items-start md:items-end">
+          {/* <div className="flex flex-col items-start md:items-end">
             <p className="font-generalSans uppercase font-medium text-white/70 text-xs md:text-sm tracking-wider">
               Available for work
             </p>
             <p className="font-cabinetGrotesk font-medium uppercase text-white text-4xl md:text-7xl lg:text-8xl tracking-tight">
               JUN '26
             </p>
-          </div>
-        </div> */}
+          </div> */}
+        </div>
 
         {/* Mobile Scroll Indicator */}
         {/* <a
